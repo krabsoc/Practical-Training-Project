@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}AI分析与报告 - AI智能政企瞭望舆情数据采集与分析系统{% endblock %}
+{% block body %}
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <section class="dashboard-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div>
+          <div class="fw-bold">AI政企瞭望</div>
+          <div class="text-muted-2 small">政企舆情引擎</div>
+        </div>
+      </div>
+      <div>
+        <div class="sidebar-section-title">主菜单</div>
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('main.dashboard') }}">
+            <i class="fa-solid fa-gauge-high"></i>后台主页
+          </a>
+          <a href="{{ url_for('main.collect_manage') }}">
+            <i class="fa-solid fa-database"></i>采集管理
+          </a>
+          <a href="{{ url_for('main.crawler_manage') }}">
+            <i class="fa-solid fa-spider"></i>爬虫管理
+          </a>
+          <a href="{{ url_for('main.data_manage') }}">
+            <i class="fa-solid fa-table"></i>数据管理
+          </a>
+          <a href="{{ url_for('main.deep_collects') }}">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>深采管理
+          </a>
+        </nav>
+      </div>
+      <div>
+        <div class="sidebar-section-title">AI功能</div>
+        <nav class="sidebar-nav">
+          <a class="active" href="{{ url_for('main.ai_reports') }}">
+            <i class="fa-solid fa-file-lines"></i>AI分析与报告
+          </a>
+          <a href="{{ url_for('main.ai_models') }}">
+            <i class="fa-solid fa-robot"></i>AI模型管理
+          </a>
+          <a href="{{ url_for('main.big_screen') }}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-display"></i>AI数智大屏
+          </a>
+        </nav>
+      </div>
+      <div class="mt-auto">
+        <div class="sidebar-section-title">系统</div>
+        <nav class="sidebar-nav">
+          <a href="javascript:void(0)">
+            <i class="fa-regular fa-user"></i>用户中心
+          </a>
+          <a href="javascript:void(0)">
+            <i class="fa-solid fa-gear"></i>系统设置
+          </a>
+          <form action="{{ url_for('main.logout') }}" method="post">
+            <button class="btn btn-outline-light w-100 mt-2" type="submit">
+              <i class="fa-solid fa-right-from-bracket me-1"></i>退出登录
+            </button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="dashboard-main">
+      <header class="topbar">
+        <button class="mobile-toggle" id="sidebarToggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" placeholder="搜索对话内容..." disabled />
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-outline-light">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-light">
+            <i class="fa-regular fa-envelope"></i>
+          </button>
+          <div class="d-flex align-items-center gap-2">
+            <div class="topbar-avatar"></div>
+            <div class="d-none d-md-block">
+              <div class="fw-semibold">系统管理员</div>
+              <div class="text-muted-2 small">管理员权限</div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="content-area">
+        <div class="ai-chat-layout">
+          <aside class="ai-chat-sidebar">
+            <div class="ai-chat-sidebar-header">
+              <div class="ai-sidebar-title">会话列表</div>
+              <button class="btn btn-sm btn-gradient" type="button" id="newChatBtn">
+                <i class="fa-solid fa-plus me-1"></i>新会话
+              </button>
+            </div>
+            <div class="ai-chat-history" id="sessionList"></div>
+          </aside>
+          <section class="ai-chat-panel">
+            <div class="ai-chat-title">
+              <div>
+                <h4 class="fw-semibold mb-1" id="sessionTitle">新对话</h4>
+                <div class="text-muted-2 small" id="sessionMeta">未保存</div>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-light btn-sm" type="button" id="saveSessionBtn">
+                  保存会话
+                </button>
+                <button class="btn btn-outline-light btn-sm" type="button" id="deleteSessionBtn">
+                  删除
+                </button>
+              </div>
+            </div>
+            <div class="ai-chat-window" id="chatWindow"></div>
+            <div class="ai-chat-composer">
+              <textarea class="form-control" id="chatInput" placeholder="输入你的分析诉求..."></textarea>
+              <button class="btn btn-gradient" type="button" id="chatSend">发送</button>
+            </div>
+            <div class="ai-chat-footer">
+              <div class="text-muted-2 small ai-chat-status" id="chatStatus">准备就绪。</div>
+              <button class="btn btn-outline-light btn-sm" type="button" id="clearChatBtn">清空对话</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ai_reports.js') }}"></script>
+{% endblock %}

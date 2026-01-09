@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>政企数智分析大屏</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='vendor/bootstrap/bootstrap/css/bootstrap.min.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='vendor/fontawesome/fontawesome-free-6.4.0-web/css/all.min.css') }}"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/big_screen.css') }}" />
+  </head>
+  <body class="big-screen-body">
+    <div class="big-screen-bg">
+      <div class="star-grid"></div>
+      <div class="scan-line"></div>
+    </div>
+    <header class="big-screen-header">
+      <div class="screen-time" id="screenTime">--</div>
+      <div class="screen-title">政企数智分析大屏</div>
+      <div class="screen-status">
+        系统状态：<span class="status-dot online"></span><span id="aiState">--</span>
+      </div>
+    </header>
+    <main class="big-screen-layout">
+      <section class="panel-column">
+        <div class="screen-panel">
+          <div class="panel-title"><i class="fa-solid fa-chart-line"></i>数据采集实时动态</div>
+          <div class="metric-grid">
+            <div class="metric-card">
+              <div class="metric-label">今日采集</div>
+              <div class="metric-value" id="todayCollect">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">本周采集</div>
+              <div class="metric-value" id="weekCollect">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">本月采集</div>
+              <div class="metric-value" id="monthCollect">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">深采任务</div>
+              <div class="metric-value" id="deepCollecting">0</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-panel">
+          <div class="panel-title"><i class="fa-solid fa-chart-pie"></i>数据来源分布</div>
+          <div class="panel-chart" id="sourcePie"></div>
+        </div>
+        <div class="screen-panel">
+          <div class="panel-title"><i class="fa-solid fa-fire"></i>热词监测排行榜</div>
+          <div class="panel-chart" id="hotWords"></div>
+        </div>
+      </section>
+
+      <section class="panel-center">
+        <div class="globe-wrap">
+          <div class="globe-glow"></div>
+          <div class="globe" id="globe">
+            <canvas id="globeCanvas" class="globe-canvas"></canvas>
+            <div class="globe-overlay"></div>
+          </div>
+          <div class="globe-ring"></div>
+        </div>
+        <div class="center-cards">
+          <div class="center-card">
+            <div class="center-label">累计政企数据</div>
+            <div class="center-value" id="totalCollect">0</div>
+            <div class="center-sub">AI分析会话 <span id="chatSessions">0</span></div>
+          </div>
+          <div class="center-card">
+            <div class="center-label">情报解析深度</div>
+            <div class="center-value"><span id="aiDepth">0</span>%</div>
+            <div class="center-sub">AI解析覆盖率</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-column">
+        <div class="screen-panel">
+          <div class="panel-title"><i class="fa-solid fa-wave-square"></i>近期采集趋势</div>
+          <div class="panel-chart" id="trendLine"></div>
+        </div>
+        <div class="screen-panel">
+          <div class="panel-title"><i class="fa-solid fa-bullseye"></i>行业情报监控分布</div>
+          <div class="panel-chart" id="radarChart"></div>
+        </div>
+        <div class="screen-panel">
+          <div class="panel-title"><i class="fa-solid fa-list-check"></i>采集任务队列状态</div>
+          <div class="queue-list" id="queueList"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='vendor/echarts/package/dist/echarts.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='vendor/three/three.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='vendor/three/OrbitControls.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/big_screen.js') }}"></script>
+  </body>
+</html>

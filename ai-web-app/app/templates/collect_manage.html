@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}采集管理 - AI智能政企瞭望舆情数据采集与分析系统{% endblock %}
+{% block body %}
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <section class="dashboard-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div>
+          <div class="fw-bold">AI政企瞭望</div>
+          <div class="text-muted-2 small">政企舆情引擎</div>
+        </div>
+      </div>
+      <div>
+        <div class="sidebar-section-title">主菜单</div>
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('main.dashboard') }}">
+            <i class="fa-solid fa-gauge-high"></i>后台主页
+          </a>
+          <a class="active" href="{{ url_for('main.collect_manage') }}">
+            <i class="fa-solid fa-database"></i>采集管理
+          </a>
+          <a href="{{ url_for('main.crawler_manage') }}">
+            <i class="fa-solid fa-spider"></i>爬虫管理
+          </a>
+          <a href="{{ url_for('main.data_manage') }}">
+            <i class="fa-solid fa-table"></i>数据管理
+          </a>
+          <a href="{{ url_for('main.deep_collects') }}">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>深采管理
+          </a>
+        </nav>
+      </div>
+      <div>
+        <div class="sidebar-section-title">AI功能</div>
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('main.ai_models') }}">
+            <i class="fa-solid fa-robot"></i>AI模型管理
+          </a>
+          <a href="{{ url_for('main.ai_reports') }}">
+            <i class="fa-solid fa-file-lines"></i>AI分析与报告
+          </a>
+          <a href="{{ url_for('main.big_screen') }}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-display"></i>AI数智大屏
+          </a>
+        </nav>
+      </div>
+      <div class="mt-auto">
+        <div class="sidebar-section-title">系统</div>
+        <nav class="sidebar-nav">
+          <a href="javascript:void(0)">
+            <i class="fa-regular fa-user"></i>用户中心
+          </a>
+          <a href="javascript:void(0)">
+            <i class="fa-solid fa-gear"></i>系统设置
+          </a>
+          <form action="{{ url_for('main.logout') }}" method="post">
+            <button class="btn btn-outline-light w-100 mt-2" type="submit">
+              <i class="fa-solid fa-right-from-bracket me-1"></i>退出登录
+            </button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="dashboard-main">
+      <header class="topbar">
+        <button class="mobile-toggle" id="sidebarToggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" placeholder="搜索采集记录或关键词..." />
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-outline-light">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-light">
+            <i class="fa-regular fa-envelope"></i>
+          </button>
+          <div class="d-flex align-items-center gap-2">
+            <div class="topbar-avatar"></div>
+            <div class="d-none d-md-block">
+              <div class="fw-semibold">系统管理员</div>
+              <div class="text-muted-2 small">管理员权限</div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="content-area">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+          <div>
+            <h2 class="fw-bold mb-1 section-title">采集管理</h2>
+            <div class="text-muted-2">输入关键词，选择爬虫源进行定向采集</div>
+          </div>
+          <div class="d-flex gap-2 mt-3 mt-md-0">
+            <button class="btn btn-outline-light" id="collectClear">清空列表</button>
+            <button class="btn btn-gradient" id="collectSave">保存选中</button>
+          </div>
+        </div>
+
+        <div class="collect-row">
+          <div class="collect-config-card data-wide-card">
+            <form id="collectForm" class="collect-form compact-form">
+              <div class="collect-form-row">
+                <div class="form-group">
+                  <label class="form-label text-muted-2">关键字</label>
+                  <input class="form-control" id="collectQuery" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label text-muted-2">数量</label>
+                  <input class="form-control" id="collectLimit" type="number" min="1" max="50" value="10" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-gradient" type="submit" id="collectStart">开始采集</button>
+                <button class="btn btn-outline-light" type="button" id="collectStop">停止</button>
+              </div>
+            </form>
+            <div class="collect-status text-muted-2 small mt-2" id="collectStatus">
+              请选择爬虫源并输入关键词后开始采集。
+            </div>
+          </div>
+        </div>
+
+        <div class="collect-row">
+          <div class="collect-config-card collect-switch-panel">
+            <h5 class="fw-semibold mb-3">爬虫源选择</h5>
+            <div class="source-switches switch-compact">
+              {% for source in sources %}
+                <label class="switch-item">
+                  <input type="checkbox" class="switch-input" value="{{ source['code'] }}" {% if source['is_active'] %}checked{% else %}disabled{% endif %} />
+                  <span class="switch-slider"></span>
+                  <span class="switch-label">
+                    {{ source['name'] }} <span class="text-muted-2">({{ source['crawler_type'] or '通用' }})</span>
+                  </span>
+                </label>
+              {% else %}
+                <span class="text-muted-2">暂无可用爬虫源，请先在爬虫管理中添加。</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div class="collect-row">
+          <div class="collect-config-card collect-list-panel data-wide-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-semibold mb-0">橱窗数据列表</h5>
+              <div class="d-flex align-items-center gap-3 text-muted-2 small">
+                <label class="d-flex align-items-center gap-2">
+                  <input type="checkbox" id="collectSelectAll" />
+                  全选
+                </label>
+                <span id="collectCount">已加载 0 条</span>
+              </div>
+            </div>
+            <div class="collect-list" id="collectResultList"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/collect.js') }}"></script>
+{% endblock %}

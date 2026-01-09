@@ -1,0 +1,353 @@
+{% extends "base.html" %}
+{% block title %}后台管理 - AI智能政企瞭望舆情数据采集与分析系统{% endblock %}
+{% block body %}
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <section class="dashboard-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div>
+          <div class="fw-bold">AI政企瞭望</div>
+          <div class="text-muted-2 small">政企舆情引擎</div>
+        </div>
+      </div>
+      <div>
+        <div class="sidebar-section-title">主菜单</div>
+        <nav class="sidebar-nav">
+          <a class="active" href="{{ url_for('main.dashboard') }}">
+            <i class="fa-solid fa-gauge-high"></i>后台主页
+          </a>
+          <a href="{{ url_for('main.collect_manage') }}">
+            <i class="fa-solid fa-database"></i>采集管理
+          </a>
+          <a href="{{ url_for('main.crawler_manage') }}">
+            <i class="fa-solid fa-spider"></i>爬虫管理
+          </a>
+          <a href="{{ url_for('main.data_manage') }}">
+            <i class="fa-solid fa-table"></i>数据管理
+          </a>
+          <a href="{{ url_for('main.deep_collects') }}">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>深采管理
+          </a>
+        </nav>
+      </div>
+      <div>
+        <div class="sidebar-section-title">AI功能</div>
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('main.ai_models') }}">
+            <i class="fa-solid fa-robot"></i>AI模型管理
+          </a>
+          <a href="{{ url_for('main.ai_reports') }}">
+            <i class="fa-solid fa-file-lines"></i>AI分析与报告
+          </a>
+          <a href="{{ url_for('main.big_screen') }}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-display"></i>AI数智大屏
+          </a>
+        </nav>
+      </div>
+      <div class="mt-auto">
+        <div class="sidebar-section-title">系统</div>
+        <nav class="sidebar-nav">
+          <a href="javascript:void(0)">
+            <i class="fa-regular fa-user"></i>用户中心
+          </a>
+          <a href="javascript:void(0)">
+            <i class="fa-solid fa-gear"></i>系统设置
+          </a>
+          <form action="{{ url_for('main.logout') }}" method="post">
+            <button class="btn btn-outline-light w-100 mt-2" type="submit">
+              <i class="fa-solid fa-right-from-bracket me-1"></i>退出登录
+            </button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="dashboard-main">
+      <header class="topbar">
+        <button class="mobile-toggle" id="sidebarToggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" placeholder="搜索任务、数据源、报告..." />
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-outline-light">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-light">
+            <i class="fa-regular fa-envelope"></i>
+          </button>
+          <div class="d-flex align-items-center gap-2">
+            <div class="topbar-avatar"></div>
+            <div class="d-none d-md-block">
+              <div class="fw-semibold">系统管理员</div>
+              <div class="text-muted-2 small">管理员权限</div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="content-area">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+          <div>
+            <h2 class="fw-bold mb-1 section-title">系统概览</h2>
+            <div class="text-muted-2">实时监控采集、分析与运行状态</div>
+          </div>
+          <div class="d-flex gap-2 mt-3 mt-md-0">
+            <button class="btn btn-gradient">
+              <i class="fa-solid fa-download me-1"></i>导出报告
+            </button>
+            <button class="btn btn-outline-light">
+              <i class="fa-solid fa-rotate me-1"></i>刷新数据
+            </button>
+          </div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div class="text-muted-2">总数据量</div>
+                  <h3 id="totalDataCount">--</h3>
+                  <div class="text-success small">
+                    <i class="fa-solid fa-arrow-trend-up me-1"></i>近7天新增 <span id="totalDataDelta">--</span>
+                  </div>
+                </div>
+                <div class="icon">
+                  <i class="fa-solid fa-database"></i>
+                </div>
+              </div>
+              <div class="mini-progress mt-3">
+                <span id="totalDataProgress" style="width: 0%"></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div class="text-muted-2">总爬虫量</div>
+                  <h3 id="totalCrawlerCount">--</h3>
+                  <div class="text-success small">
+                    <i class="fa-solid fa-plus me-1"></i>启用 <span id="activeCrawlerCount">--</span> 个
+                  </div>
+                </div>
+                <div class="icon">
+                  <i class="fa-solid fa-spider"></i>
+                </div>
+              </div>
+              <div class="mini-progress mt-3">
+                <span id="crawlerProgress" style="width: 0%"></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div class="text-muted-2">AI引擎状态</div>
+                  <h3 id="engineState">--</h3>
+                  <div class="text-success small">
+                    <i class="fa-solid fa-circle-check me-1"></i><span id="engineLoadText">负载 --%</span>
+                  </div>
+                </div>
+                <div class="icon">
+                  <i class="fa-solid fa-brain"></i>
+                </div>
+              </div>
+              <div class="mini-progress mt-3">
+                <span id="engineProgress" style="width: 0%"></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-6">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div class="text-muted-2">网络状态</div>
+                  <h3>稳定</h3>
+                  <div class="text-success small">
+                    <i class="fa-solid fa-shield-heart me-1"></i>延迟 28ms
+                  </div>
+                </div>
+                <div class="icon">
+                  <i class="fa-solid fa-network-wired"></i>
+                </div>
+              </div>
+              <div class="mini-progress mt-3">
+                <span style="width: 88%"></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-6">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div class="text-muted-2">系统状态</div>
+                  <h3>正常</h3>
+                  <div class="text-muted-2 small">
+                    运行时间 <span id="uptimeHours">128</span> 小时
+                  </div>
+                  <div class="text-muted-2 small mt-1">
+                    当前时间 <span id="currentTime">--:--:--</span>
+                  </div>
+                </div>
+                <div class="icon">
+                  <i class="fa-solid fa-server"></i>
+                </div>
+              </div>
+              <div class="mt-3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <div class="mini-progress flex-grow-1">
+                    <span id="cpuUsageBar" style="width: 65%"></span>
+                  </div>
+                  <span class="text-muted-2 small">CPU <span id="cpuUsage">65%</span></span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="mini-progress flex-grow-1">
+                    <span id="memoryUsageBar" style="width: 42%"></span>
+                  </div>
+                  <span class="text-muted-2 small">内存 <span id="memoryUsage">42%</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-xl-8">
+            <div class="chart-panel h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-semibold mb-0">数据采集趋势</h5>
+                <div class="btn-group btn-group-sm">
+                  <button class="btn btn-outline-light active">日</button>
+                  <button class="btn btn-outline-light">周</button>
+                  <button class="btn btn-outline-light">月</button>
+                </div>
+              </div>
+              <div id="trendChart" style="height: 320px;"></div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-4">
+            <div class="chart-panel h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-semibold mb-0">数据来源分布</h5>
+                <button class="btn btn-sm btn-outline-light">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </button>
+              </div>
+              <div id="sourceChart" style="height: 320px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-xl-4">
+            <div class="chart-panel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-semibold mb-0">爬虫状态</h5>
+                <button class="btn btn-sm btn-outline-light">查看全部</button>
+              </div>
+              <div class="d-flex flex-column gap-3">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div><span class="status-dot green"></span>政务网站爬虫</div>
+                  <span class="badge-soft success">运行中</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div><span class="status-dot green"></span>新闻媒体爬虫</div>
+                  <span class="badge-soft success">运行中</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div><span class="status-dot yellow"></span>社交媒体爬虫</div>
+                  <span class="badge-soft warning">暂停</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div><span class="status-dot green"></span>论坛博客爬虫</div>
+                  <span class="badge-soft success">运行中</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div><span class="status-dot red"></span>视频平台爬虫</div>
+                  <span class="badge-soft info">异常</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-8">
+            <div class="task-table">
+              <div class="d-flex justify-content-between align-items-center px-4 py-3">
+                <h5 class="fw-semibold mb-0">最近任务</h5>
+                <button class="btn btn-sm btn-outline-light">查看全部</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-dark table-borderless align-middle">
+                  <thead>
+                    <tr>
+                      <th>任务名称</th>
+                      <th>类型</th>
+                      <th>状态</th>
+                      <th>进度</th>
+                      <th>更新时间</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>政务数据周采集</td>
+                      <td class="text-muted-2">定时任务</td>
+                      <td><span class="badge-soft success">已完成</span></td>
+                      <td>
+                        <div class="mini-progress">
+                          <span style="width: 100%"></span>
+                        </div>
+                      </td>
+                      <td class="text-muted-2">今天 08:30</td>
+                    </tr>
+                    <tr>
+                      <td>AI舆情分析报告</td>
+                      <td class="text-muted-2">AI任务</td>
+                      <td><span class="badge-soft info">进行中</span></td>
+                      <td>
+                        <div class="mini-progress">
+                          <span style="width: 65%"></span>
+                        </div>
+                      </td>
+                      <td class="text-muted-2">今天 10:15</td>
+                    </tr>
+                    <tr>
+                      <td>社交媒体数据采集</td>
+                      <td class="text-muted-2">爬虫任务</td>
+                      <td><span class="badge-soft warning">暂停</span></td>
+                      <td>
+                        <div class="mini-progress">
+                          <span style="width: 35%"></span>
+                        </div>
+                      </td>
+                      <td class="text-muted-2">昨天 16:45</td>
+                    </tr>
+                    <tr>
+                      <td>数据备份</td>
+                      <td class="text-muted-2">系统任务</td>
+                      <td><span class="badge-soft success">已完成</span></td>
+                      <td>
+                        <div class="mini-progress">
+                          <span style="width: 100%"></span>
+                        </div>
+                      </td>
+                      <td class="text-muted-2">昨天 02:00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='vendor/echarts/package/dist/echarts.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

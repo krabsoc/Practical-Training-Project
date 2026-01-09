@@ -1,0 +1,328 @@
+.big-screen-body {
+  margin: 0;
+  font-family: "Rajdhani", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  color: #e8f1ff;
+  background: #050912;
+  overflow: hidden;
+}
+
+.big-screen-bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 15%, rgba(38, 83, 165, 0.25), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(41, 167, 175, 0.18), transparent 55%),
+    linear-gradient(180deg, #04070f 0%, #0a1220 55%, #050912 100%);
+  z-index: 0;
+}
+
+.star-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(110, 165, 255, 0.25) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.3;
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(180deg, transparent 0%, rgba(69, 139, 255, 0.15) 50%, transparent 100%);
+  animation: scan 8s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes scan {
+  0% {
+    top: -120px;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+.big-screen-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(88, 126, 255, 0.2);
+  background: rgba(6, 12, 24, 0.7);
+}
+
+.screen-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #7be8ff;
+}
+
+.screen-time {
+  font-size: 0.95rem;
+  color: rgba(220, 235, 255, 0.7);
+}
+
+.screen-status {
+  font-size: 0.95rem;
+  color: rgba(220, 235, 255, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.status-dot.online {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2bd67b;
+  box-shadow: 0 0 8px rgba(43, 214, 123, 0.7);
+}
+
+.big-screen-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 560px) 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem 2rem;
+  height: calc(100vh - 72px);
+}
+
+.panel-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.screen-panel {
+  background: rgba(7, 13, 26, 0.75);
+  border: 1px solid rgba(88, 126, 255, 0.2);
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+  box-shadow: inset 0 0 24px rgba(25, 60, 120, 0.3);
+}
+
+.panel-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #8ed6ff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.panel-chart {
+  height: 220px;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.metric-card {
+  background: rgba(12, 20, 38, 0.75);
+  border: 1px solid rgba(88, 126, 255, 0.2);
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 0.8rem;
+  color: rgba(160, 182, 220, 0.8);
+  margin-bottom: 0.25rem;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #7be8ff;
+}
+
+.panel-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.globe-wrap {
+  position: relative;
+  width: min(420px, 70vw);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.globe {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(74, 140, 210, 0.15), rgba(5, 10, 18, 0.4));
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  box-shadow: inset -30px -30px 60px rgba(0, 0, 0, 0.45),
+    inset 20px 20px 40px rgba(120, 200, 255, 0.15),
+    0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.globe-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 30% 25%, rgba(120, 220, 255, 0.08), transparent 55%),
+    radial-gradient(circle at 70% 60%, rgba(0, 0, 0, 0.18), transparent 55%);
+  box-shadow: inset -18px -18px 30px rgba(0, 0, 0, 0.2),
+    inset 16px 16px 22px rgba(90, 200, 255, 0.05);
+}
+
+.globe-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes globe-spin {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+.earth-specular {
+  background: radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.3), transparent 55%);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+.earth-terminator {
+  background: radial-gradient(circle at 75% 50%, rgba(0, 0, 0, 0.7), transparent 55%);
+  mix-blend-mode: multiply;
+  opacity: 0.65;
+}
+
+.earth-atmosphere {
+  box-shadow: 0 0 45px rgba(90, 200, 255, 0.4);
+  border: 1px solid rgba(120, 200, 255, 0.25);
+  background: radial-gradient(circle, rgba(140, 230, 255, 0.2), transparent 65%);
+}
+
+@keyframes cloud-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.globe-glow {
+  position: absolute;
+  inset: -15%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(80, 180, 255, 0.35), transparent 70%);
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.globe-ring {
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  border-radius: 50%;
+  border: 1px dashed rgba(90, 160, 255, 0.3);
+  animation: ring-spin 20s linear infinite;
+}
+
+@keyframes ring-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.center-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.center-card {
+  background: rgba(10, 18, 34, 0.75);
+  border: 1px solid rgba(88, 126, 255, 0.2);
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.center-label {
+  font-size: 0.85rem;
+  color: rgba(160, 182, 220, 0.75);
+}
+
+.center-value {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #7be8ff;
+  margin-top: 0.35rem;
+}
+
+.center-sub {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  color: rgba(180, 200, 235, 0.7);
+}
+
+.queue-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: rgba(210, 225, 250, 0.8);
+}
+
+.queue-bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(88, 126, 255, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.queue-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2f6bff, #18d3c0);
+}
+
+@media (max-width: 1200px) {
+  .big-screen-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .panel-center {
+    order: -1;
+  }
+}

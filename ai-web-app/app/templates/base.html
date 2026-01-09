@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>{% block title %}AI智能政企瞭望舆情数据采集与分析系统{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='vendor/bootstrap/bootstrap/css/bootstrap.min.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='vendor/fontawesome/fontawesome-free-6.4.0-web/css/all.min.css') }}"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body class="app-body">
+    {% block body %}{% endblock %}
+    <script src="{{ url_for('static', filename='vendor/jquery-3.7.1.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap/js/bootstrap.min.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

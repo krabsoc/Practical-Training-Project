@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+{% block title %}深采管理 - AI智能政企瞭望舆情数据采集与分析系统{% endblock %}
+{% block body %}
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <section class="dashboard-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div>
+          <div class="fw-bold">AI政企瞭望</div>
+          <div class="text-muted-2 small">政企舆情引擎</div>
+        </div>
+      </div>
+      <div>
+        <div class="sidebar-section-title">主菜单</div>
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('main.dashboard') }}">
+            <i class="fa-solid fa-gauge-high"></i>后台主页
+          </a>
+          <a href="{{ url_for('main.collect_manage') }}">
+            <i class="fa-solid fa-database"></i>采集管理
+          </a>
+          <a href="{{ url_for('main.crawler_manage') }}">
+            <i class="fa-solid fa-spider"></i>爬虫管理
+          </a>
+          <a href="{{ url_for('main.data_manage') }}">
+            <i class="fa-solid fa-table"></i>数据管理
+          </a>
+          <a class="active" href="{{ url_for('main.deep_collects') }}">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>深采管理
+          </a>
+        </nav>
+      </div>
+      <div>
+        <div class="sidebar-section-title">AI功能</div>
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('main.ai_models') }}">
+            <i class="fa-solid fa-robot"></i>AI模型管理
+          </a>
+          <a href="{{ url_for('main.ai_reports') }}">
+            <i class="fa-solid fa-file-lines"></i>AI分析与报告
+          </a>
+          <a href="{{ url_for('main.big_screen') }}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-display"></i>AI数智大屏
+          </a>
+        </nav>
+      </div>
+      <div class="mt-auto">
+        <div class="sidebar-section-title">系统</div>
+        <nav class="sidebar-nav">
+          <a href="javascript:void(0)">
+            <i class="fa-regular fa-user"></i>用户中心
+          </a>
+          <a href="javascript:void(0)">
+            <i class="fa-solid fa-gear"></i>系统设置
+          </a>
+          <form action="{{ url_for('main.logout') }}" method="post">
+            <button class="btn btn-outline-light w-100 mt-2" type="submit">
+              <i class="fa-solid fa-right-from-bracket me-1"></i>退出登录
+            </button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="dashboard-main">
+      <header class="topbar">
+        <button class="mobile-toggle" id="sidebarToggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" placeholder="搜索深采数据..." disabled />
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-outline-light">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-light">
+            <i class="fa-regular fa-envelope"></i>
+          </button>
+          <div class="d-flex align-items-center gap-2">
+            <div class="topbar-avatar"></div>
+            <div class="d-none d-md-block">
+              <div class="fw-semibold">系统管理员</div>
+              <div class="text-muted-2 small">管理员权限</div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="content-area">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+          <div>
+            <h2 class="fw-bold mb-1 section-title">深采管理</h2>
+            <div class="text-muted-2">AI 深度采集的结果与详情</div>
+          </div>
+        </div>
+
+        <div class="collect-config-card data-search-card data-wide-card">
+          <form class="data-search-form" method="get" action="{{ url_for('main.deep_collects') }}">
+            <input type="hidden" name="item_id" value="{{ item_id }}" />
+            <div class="form-group">
+              <label class="form-label text-muted-2">模糊搜索</label>
+              <input class="form-control" name="q" value="{{ keyword }}" placeholder="标题 / 链接 / 内容关键字" />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-gradient" type="submit">查询</button>
+              <a class="btn btn-outline-light" href="{{ url_for('main.deep_collects') }}">重置</a>
+            </div>
+          </form>
+          <div class="data-batch-bar">
+            <button class="btn btn-outline-light" id="deepBatchDeleteBtn" type="button">批量删除</button>
+            <span class="text-muted-2 small">共 {{ total }} 条</span>
+          </div>
+        </div>
+
+        <form method="post" action="{{ url_for('main.deep_collects_delete') }}" id="deepDeleteForm">
+          <div class="collect-config-card collect-list-panel data-wide-card data-list-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-semibold mb-0">深采数据列表</h5>
+              <div class="d-flex align-items-center gap-3 text-muted-2 small">
+                <label class="d-flex align-items-center gap-2">
+                  <input type="checkbox" id="deepSelectAll" />
+                  全选
+                </label>
+                <span>第 {{ page }} / {{ total_pages }} 页</span>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-dark table-borderless align-middle table-results data-table">
+                <colgroup>
+                  <col style="width: 54px;" />
+                  <col style="width: 80px;" />
+                  <col style="width: 46%;" />
+                  <col style="width: 12%;" />
+                  <col style="width: 16%;" />
+                  <col style="width: 160px;" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>选择</th>
+                    <th>ID</th>
+                    <th>标题 / 链接</th>
+                    <th>状态</th>
+                    <th>更新时间</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in items %}
+                    <tr>
+                      <td>
+                        <input type="checkbox" name="ids" value="{{ item['id'] }}" class="deep-checkbox" />
+                      </td>
+                      <td class="text-muted-2 data-id">{{ item['id'] }}</td>
+                      <td>
+                        <div class="data-title">{{ item['title'] or '未命名' }}</div>
+                        <a
+                          class="data-title-link"
+                          href="{{ item['url'] }}"
+                          target="_blank"
+                          rel="noopener"
+                        >
+                          {{ item['url'] }}
+                        </a>
+                      </td>
+                      <td>
+                        <span class="badge-soft {% if item['status'] == 'success' %}success{% elif item['status'] == 'failed' %}warning{% else %}info{% endif %}">
+                          {{ item['status'] }}
+                        </span>
+                      </td>
+                      <td class="text-muted-2 data-time">
+                        {% set parts = item['updated_at'].split(' ') %}
+                        <span>{{ parts[0] }}</span>
+                        <span>{{ parts[1] if parts|length > 1 else '' }}</span>
+                      </td>
+                      <td>
+                        <div class="d-flex gap-2">
+                          <button
+                            class="btn btn-sm btn-outline-light deep-edit-btn"
+                            type="button"
+                            data-id="{{ item['id'] }}"
+                            data-title="{{ item['title'] | e }}"
+                            data-url="{{ item['url'] | e }}"
+                            data-status="{{ item['status'] }}"
+                            data-message="{{ (item['message'] or '') | e }}"
+                          >
+                            查看/编辑
+                          </button>
+                          <button class="btn btn-sm btn-outline-light" type="submit" name="ids" value="{{ item['id'] }}">
+                            删除
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  {% else %}
+                    <tr>
+                      <td colspan="6" class="text-center text-muted-2 py-4">暂无深采数据</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </form>
+
+        <div class="pagination-bar">
+          {% if page > 1 %}
+            <a class="btn btn-sm btn-outline-light" href="{{ url_for('main.deep_collects', q=keyword, page=page-1, item_id=item_id) }}">上一页</a>
+          {% else %}
+            <span class="btn btn-sm btn-outline-light disabled">上一页</span>
+          {% endif %}
+          {% if page < total_pages %}
+            <a class="btn btn-sm btn-outline-light" href="{{ url_for('main.deep_collects', q=keyword, page=page+1, item_id=item_id) }}">下一页</a>
+          {% else %}
+            <span class="btn btn-sm btn-outline-light disabled">下一页</span>
+          {% endif %}
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <div class="modal fade" id="deepEditModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content ai-edit-modal deep-edit-modal">
+        <div class="modal-header">
+          <h5 class="modal-title">深采详情</h5>
+          <button
+            type="button"
+            class="close btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            data-dismiss="modal"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+        <form method="post" action="{{ url_for('main.deep_collects_update') }}" id="deepEditForm">
+          <div class="modal-body">
+            <input type="hidden" name="id" id="deepEditId" />
+            <div class="form-group">
+              <label class="form-label text-muted-2">标题</label>
+              <input class="form-control" name="title" id="deepEditTitle" />
+            </div>
+            <div class="form-group">
+              <label class="form-label text-muted-2">URL</label>
+              <input class="form-control" id="deepEditUrl" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-label text-muted-2">状态</label>
+              <input class="form-control" name="status" id="deepEditStatus" />
+            </div>
+            <div class="form-group">
+              <label class="form-label text-muted-2">消息</label>
+              <input class="form-control" name="message" id="deepEditMessage" />
+            </div>
+            <div class="form-group">
+              <label class="form-label text-muted-2">原始内容</label>
+              <textarea class="form-control" name="raw_content" id="deepEditRaw" rows="8"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label text-muted-2">AI 内容</label>
+              <textarea class="form-control" name="ai_content" id="deepEditAi" rows="8"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-gradient btn-sm" type="submit">保存</button>
+            <button class="btn btn-outline-light btn-sm" type="button" data-bs-dismiss="modal" data-dismiss="modal">
+              关闭
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/deep_manage.js') }}"></script>
+{% endblock %}
